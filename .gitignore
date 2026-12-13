@@ -1,0 +1,60 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches and compiled files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local databases, backups and SQLite sidecars
+*.db*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Credentials and secrets
+.streamlit/secrets.toml
+secrets.toml
+secrets.json
+secrets.yaml
+secrets.yml
+credentials.json
+credentials.yaml
+credentials.yml
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+.aws/
+.ssh/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Logs and runtime artifacts
+*.log
+logs/
+.coverage
+htmlcov/
+
+# Python build artifacts
+build/
+dist/
+*.egg-info/
+
+# Operating system files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,3 @@
+finding_id,application_id,scan_type,title,category,severity,cvss_score,discovered_at
+DEMO-101,APP-001,SAST,Review input handling,Input validation,High,7.4,2026-01-01
+DEMO-102,APP-002,SCA,Review fictional library,Outdated dependency,Medium,5.2,2026-01-01
