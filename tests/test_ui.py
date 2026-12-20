@@ -33,6 +33,9 @@ class UI(unittest.TestCase):
                     check()
                     self.assertEqual(app.title[0].value,page)
                 app.selectbox(key="investigate").set_value("SF-0001").run()
+                self.assertTrue(any("Technology context" in x.value for x in app.subheader))
+                self.assertTrue(any("AWS SDK for Java" in x.value for x in app.markdown))
+                self.assertTrue(any("Python" in x.value for x in app.info))
                 app.text_input[1].set_value("Demo reviewer").run()
                 for action in ["Start review","Request approval","Approve","Record remediation",
                                "Open simulated validation","Run simulated validation"]:

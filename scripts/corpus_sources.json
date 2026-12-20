@@ -1,0 +1,744 @@
+{
+  "review_date": "2026-12-17",
+  "documents": [
+    {
+      "id": "CWE-89",
+      "category": "weakness_definitions",
+      "title": "SQL injection",
+      "source": "MITRE CWE",
+      "url": "https://cwe.mitre.org/data/definitions/89.html",
+      "updated": "2026-12-16",
+      "findings": [
+        "V2-001",
+        "V2-002",
+        "V2-004"
+      ],
+      "related": [],
+      "sections": [
+        "Data intended as a value becomes part of SQL syntax when an application constructs statements by joining text. The database can then interpret more than the intended operation.",
+        "Bind every externally influenced value through the database interface. For identifiers such as sort columns, select from a fixed mapping. Apply the same review to native queries behind an ORM.",
+        "Trace each search and export parameter. Check prepared statements, permission scope and ordinary values containing punctuation. Validation alone cannot keep data separate from SQL syntax."
+      ]
+    },
+    {
+      "id": "CWE-862",
+      "category": "weakness_definitions",
+      "title": "Missing authorization",
+      "source": "MITRE CWE",
+      "url": "https://cwe.mitre.org/data/definitions/862.html",
+      "updated": "2026-12-16",
+      "findings": [
+        "V2-003",
+        "V2-008"
+      ],
+      "related": [],
+      "sections": [
+        "An operation proceeds without verifying that the caller may perform that action on the requested object. Authentication alone leaves the access decision unresolved.",
+        "Enforce the decision at the service or data boundary. Include tenant and ownership rules as well as role membership. Default to denial if the object or policy context is missing.",
+        "Compare results for the owner, a peer, a privileged reviewer and an anonymous caller. Verify denial before any data disclosure or state change."
+      ]
+    },
+    {
+      "id": "CWE-79",
+      "category": "weakness_definitions",
+      "title": "Cross-site scripting",
+      "source": "MITRE CWE",
+      "url": "https://cwe.mitre.org/data/definitions/79.html",
+      "updated": "2026-12-16",
+      "findings": [
+        "V2-005",
+        "V2-007",
+        "V2-009"
+      ],
+      "related": [],
+      "sections": [
+        "Untrusted content enters a browser response in a form the browser can interpret as active markup or script. The rendering context determines the required protection.",
+        "Use escaping appropriate to the final HTML, attribute, script or URL context. Prefer template autoescaping and text-only rendering. If rich text is essential, use a maintained sanitizer configured for that use.",
+        "Trace data through storage and display. Test that user text stays text in the browser. Review helpers that mark content safe and ensure ordinary content is not encoded twice."
+      ]
+    },
+    {
+      "id": "CWE-20",
+      "category": "weakness_definitions",
+      "title": "Improper input validation",
+      "source": "MITRE CWE",
+      "url": "https://cwe.mitre.org/data/definitions/20.html",
+      "updated": "2026-12-16",
+      "findings": [
+        "V2-006"
+      ],
+      "related": [],
+      "sections": [
+        "A component relies on input properties that it has not checked. For example, a numeric field may accept values outside the business domain even after parsing succeeds.",
+        "Validate type, length, allowed range and relationships at the server boundary. Define behavior for repeated or missing fields. Reject inconsistent values before calling pricing or persistence services.",
+        "Check values at, below and above each limit. Confirm controlled errors without partial writes. Use a more specific weakness identifier when evidence supports one."
+      ]
+    },
+    {
+      "id": "CVE-2022-42003",
+      "category": "security_advisories",
+      "title": "Jackson scalar deserialization and nesting limits",
+      "source": "GitHub Advisory Database",
+      "url": "https://github.com/advisories/GHSA-jjjh-jjxp-wpff",
+      "updated": "2024-09-13",
+      "findings": [
+        "V2-010"
+      ],
+      "related": [],
+      "sections": [
+        "When single-element arrays can be unwrapped into scalar values, excessive nesting can exhaust processing resources. Check the mapper used by the import endpoint and its effective deserialization features.",
+        "Disable unnecessary unwrapping and bound input processing. Align Jackson modules through the dependency manager. The advisory records a Gradle BOM problem with 2.13.4.1, so avoid treating that intermediate build as the fix for this dataset.",
+        "Exercise ordinary scalar imports and safely bounded invalid structures. Verify controlled rejection and inspect the resolved runtime classpath."
+      ],
+      "cwes": [
+        "CWE-400",
+        "CWE-502"
+      ],
+      "verified_package": [
+        "com.fasterxml.jackson.core:jackson-databind",
+        ">=2.13.0, <2.13.4.2",
+        "2.13.4.2"
+      ]
+    },
+    {
+      "id": "CVE-2021-44228",
+      "category": "security_advisories",
+      "title": "Log4j Core lookup processing",
+      "source": "GitHub Advisory Database",
+      "url": "https://github.com/advisories/GHSA-jfh8-c2jp-5v3q",
+      "updated": "2025-10-22",
+      "findings": [
+        "V2-011"
+      ],
+      "related": [
+        {
+          "title": "Incomplete fix for Apache Log4j vulnerability · CVE-2021-45046",
+          "url": "https://github.com/advisories/GHSA-7rjr-3q55-vv33"
+        },
+        {
+          "title": "Security :: Apache Logging Services",
+          "url": "https://logging.apache.org/log4j/2.x/security.html"
+        }
+      ],
+      "sections": [
+        "Certain Log4j Core releases can interpret external text as lookup instructions during logging. Determine whether Core is packaged, including shaded copies and bundled server libraries. The logging API alone does not establish exposure.",
+        "Replace affected Core artifacts throughout the deployed image. CVE-2021-45046 describes an incomplete fix in 2.15.0 under certain configurations. Also check CVE-2021-45105 and the current Apache security list before choosing a supported Java-compatible line.",
+        "Confirm the runtime implementation and configuration after redeployment. Verify logging, context propagation and redaction without attempting live lookups."
+      ],
+      "cwes": [
+        "CWE-20",
+        "CWE-400",
+        "CWE-502",
+        "CWE-917"
+      ],
+      "verified_package": [
+        "org.apache.logging.log4j:log4j-core",
+        ">=2.13.0, <2.15.0",
+        "2.15.0"
+      ]
+    },
+    {
+      "id": "CVE-2022-22965",
+      "category": "security_advisories",
+      "title": "Spring web data binding and object properties",
+      "source": "GitHub Advisory Database",
+      "url": "https://github.com/advisories/GHSA-36p3-wjmg-h94x",
+      "updated": "2025-10-22",
+      "findings": [
+        "V2-012"
+      ],
+      "related": [
+        {
+          "title": "Spring Framework RCE via Data Binding on JDK 9+",
+          "url": "https://spring.io/security/cve-2022-22965"
+        }
+      ],
+      "sections": [
+        "Spring request binding may expose unintended property paths. The vendor describes a specific scenario involving JDK 9 or later, Tomcat and traditional WAR deployment. A dependency match alone cannot determine reachability.",
+        "Upgrade the Spring Framework modules together through a compatible Spring Boot dependency set. Restrict form objects to intended fields. A different packaging layout changes the assessment of the documented scenario, without resolving the dependency finding.",
+        "Record the actual container and JDK. Test that ordinary forms bind correctly and unexpected fields cannot change protected properties."
+      ],
+      "cwes": [
+        "CWE-74",
+        "CWE-94"
+      ],
+      "verified_package": [
+        "org.springframework:spring-beans",
+        ">=5.3.0, <5.3.18",
+        "5.3.18"
+      ]
+    },
+    {
+      "id": "CVE-2022-42889",
+      "category": "security_advisories",
+      "title": "Commons Text interpolation defaults",
+      "source": "GitHub Advisory Database",
+      "url": "https://github.com/advisories/GHSA-599f-7c49-w659",
+      "updated": "2024-01-19",
+      "findings": [
+        "V2-013"
+      ],
+      "related": [],
+      "sections": [
+        "Some default variable lookups can trigger scripting or external communication when the application evaluates supplied text. Trace which values become templates and which remain ordinary data.",
+        "Use a supported release with safer defaults. Explicitly limit lookup types and keep template definitions under application control. Check for custom registration that reintroduces unsafe behavior.",
+        "Compare existing receipt output with expected results. Verify that unsupported substitutions are rejected or treated as text without network activity."
+      ],
+      "cwes": [
+        "CWE-94"
+      ],
+      "verified_package": [
+        "org.apache.commons:commons-text",
+        ">=1.5, <1.10.0",
+        "1.10.0"
+      ]
+    },
+    {
+      "id": "CVE-2021-23337",
+      "category": "security_advisories",
+      "title": "Lodash template compilation",
+      "source": "GitHub Advisory Database",
+      "url": "https://github.com/advisories/GHSA-35jh-r3h4-6jhm",
+      "updated": "2025-08-12",
+      "findings": [
+        "V2-014"
+      ],
+      "related": [],
+      "sections": [
+        "Template compilation can interpret externally supplied configuration as executable logic. Establish whether the application actually calls the template function and who controls its options.",
+        "Keep template source and compilation settings fixed. Pass user content as data and encode it at the rendering boundary. Inspect every resolved lodash instance, including indirect copies.",
+        "Regenerate the lockfile under review and validate compiled storefront templates. Check that unrecognized options never enter compilation."
+      ],
+      "cwes": [
+        "CWE-77",
+        "CWE-94"
+      ],
+      "verified_package": [
+        "lodash",
+        "<4.17.21",
+        "4.17.21"
+      ]
+    },
+    {
+      "id": "CVE-2024-29041",
+      "category": "security_advisories",
+      "title": "Express redirect normalization",
+      "source": "GitHub Advisory Database",
+      "url": "https://github.com/advisories/GHSA-rv95-896h-c2vc",
+      "updated": "2025-12-20",
+      "findings": [
+        "V2-015"
+      ],
+      "related": [
+        {
+          "title": "express vulnerable to XSS via response.redirect() · CVE-2024-43796",
+          "url": "https://github.com/advisories/GHSA-qw6h-vgh9-j6wx"
+        }
+      ],
+      "sections": [
+        "Malformed redirect targets can survive application checks and change destination after URL processing. Review uses of redirect and location helpers, including sign-in return links.",
+        "Map permitted destinations to internal routes or check the normalized URL origin against an explicit allowlist. The 4.x patch below predates CVE-2024-43796 affecting redirect output before 4.20.0. Review both issues.",
+        "Check final Location headers and response encoding for allowed local routes and rejected external destinations. Recheck behavior across Express major versions."
+      ],
+      "cwes": [
+        "CWE-601",
+        "CWE-1286"
+      ],
+      "verified_package": [
+        "express",
+        "<4.19.2",
+        "4.19.2"
+      ]
+    },
+    {
+      "id": "CVE-2025-27152",
+      "category": "security_advisories",
+      "title": "Axios base URL and credential boundaries",
+      "source": "GitHub Advisory Database",
+      "url": "https://github.com/advisories/GHSA-jr5f-v2jv-69x6",
+      "updated": "2025-11-27",
+      "findings": [
+        "V2-016"
+      ],
+      "related": [
+        {
+          "title": "Axios is vulnerable to DoS attack through lack of data size check · CVE-2025-58754",
+          "url": "https://github.com/advisories/GHSA-4hjh-wcwx-xvwj"
+        }
+      ],
+      "sections": [
+        "An absolute request destination can bypass an assumed base address. Requests may reach unexpected services with headers intended for a trusted origin.",
+        "Constrain destinations after URL resolution and isolate authentication by origin. Check redirect behavior in the actual adapter. CVE-2025-58754 covers a separate resource issue affecting the historical 1.8.2 patch in Node.js.",
+        "Use a mocked transport to verify allowed hosts and credential isolation. Recheck request size limits and error paths with the chosen client version."
+      ],
+      "cwes": [
+        "CWE-918"
+      ],
+      "verified_package": [
+        "axios",
+        ">=1.0.0, <1.8.2",
+        "1.8.2"
+      ]
+    },
+    {
+      "id": "CVE-2023-32681",
+      "category": "security_advisories",
+      "title": "Requests proxy authorization on redirects",
+      "source": "GitHub Advisory Database",
+      "url": "https://github.com/advisories/GHSA-j8r2-6x86-q33q",
+      "updated": "2024-03-27",
+      "findings": [
+        "V2-017"
+      ],
+      "related": [
+        {
+          "title": "Requests session certificate verification · CVE-2024-35195",
+          "url": "https://github.com/advisories/GHSA-9wx4-h78v-vm56"
+        }
+      ],
+      "sections": [
+        "During a redirect to HTTPS, proxy credentials could be sent to the destination server. Check explicit proxy configuration and environment-derived settings in export jobs.",
+        "Upgrade Requests and keep proxy credentials separate from application headers. Review logs for unintended exposure using redacted evidence. CVE-2024-35195 separately concerns TLS verification reuse in sessions and covers 2.31.0.",
+        "Test redirects with synthetic credentials and an isolated proxy fixture. Confirm the destination sees no proxy authorization and certificate checks remain enabled."
+      ],
+      "cwes": [
+        "CWE-200"
+      ],
+      "verified_package": [
+        "requests",
+        ">=2.3.0, <2.31.0",
+        "2.31.0"
+      ]
+    },
+    {
+      "id": "CVE-2024-41989",
+      "category": "security_advisories",
+      "title": "Django floatformat resource consumption",
+      "source": "GitHub Advisory Database",
+      "url": "https://github.com/advisories/GHSA-jh75-99hh-qvx9",
+      "updated": "2025-11-04",
+      "findings": [
+        "V2-018"
+      ],
+      "related": [],
+      "sections": [
+        "Converting scientific notation with extreme exponents in the floatformat template filter can consume excessive memory. Identify user-controlled values reaching report templates.",
+        "Validate numeric bounds and precision before formatting. Choose the patch for the deployed Django branch and check supported Python versions. Review templates that depend on localization and rounding.",
+        "Test expected rounding, localized display and rejection of out-of-policy numbers with bounded fixtures. Check worker memory in an isolated test environment."
+      ],
+      "cwes": [
+        "CWE-400"
+      ],
+      "verified_package": [
+        "Django",
+        ">=4.2, <4.2.15",
+        "4.2.15"
+      ]
+    },
+    {
+      "id": "CVE-2022-31159",
+      "category": "security_advisories",
+      "title": "AWS SDK for Java S3 directory downloads",
+      "source": "GitHub Advisory Database",
+      "url": "https://github.com/advisories/GHSA-c28r-hw5m-5gv3",
+      "updated": "2023-01-27",
+      "findings": [
+        "V2-019"
+      ],
+      "related": [],
+      "sections": [
+        "The v1 S3 TransferManager directory download operation can place files outside the intended destination because of incomplete path containment checks. Assess object naming permissions and destination isolation.",
+        "Update the v1 dependency for this issue and plan migration to a supported SDK. The v2 API has different coordinates and transfer interfaces. Restrict the download identity and local write permissions.",
+        "Use a temporary directory and synthetic object inventory. Check that every resulting file remains within the approved root, including similar directory names."
+      ],
+      "cwes": [
+        "CWE-22"
+      ],
+      "verified_package": [
+        "com.amazonaws:aws-java-sdk-s3",
+        "<1.12.261",
+        "1.12.261"
+      ]
+    },
+    {
+      "id": "CVE-2026-6550",
+      "category": "security_advisories",
+      "title": "AWS Encryption SDK for Python cache isolation",
+      "source": "GitHub Advisory Database",
+      "url": "https://github.com/advisories/GHSA-v638-38fc-rhfv",
+      "updated": "2026-04-24",
+      "findings": [
+        "V2-020"
+      ],
+      "related": [],
+      "sections": [
+        "Clients with different commitment policies sharing a cryptographic materials cache and partition may reuse incompatible materials. This advisory concerns aws-encryption-sdk, independently of Boto3.",
+        "Apply the documented branch fix and isolate incompatible policies by cache or partition. The structured range excludes 4.0.4 while the narrative includes it. Treat that boundary as unresolved. Both cover the synthetic 4.0.0 example and identify 4.0.5 as patched.",
+        "Test policy enforcement for both cold and warm caches using synthetic data. Verify historical decryption requirements separately before tightening policy."
+      ],
+      "cwes": [
+        "CWE-757"
+      ],
+      "verified_package": [
+        "aws-encryption-sdk",
+        ">=4.0.0, <4.0.4",
+        "4.0.5"
+      ]
+    },
+    {
+      "id": "GUIDE-01",
+      "category": "technical_documentation",
+      "title": "Java JDBC parameter binding",
+      "source": "Oracle",
+      "url": "https://docs.oracle.com/javase/tutorial/jdbc/basics/prepared.html",
+      "updated": null,
+      "findings": [
+        "V2-001",
+        "V2-002",
+        "V2-004"
+      ],
+      "related": [],
+      "sections": [
+        "A JDBC prepared statement holds SQL structure separately from values. Bind parameters using setters compatible with the database column types.",
+        "For payment and ledger searches, keep statement structure fixed. Translate a permitted sort key to a known column before building the statement. Bind optional filters consistently on every execution.",
+        "Check parameter order, null handling and transaction behavior with the deployed driver. The cited tutorial uses JDK 8 examples. Review current driver documentation before porting examples."
+      ]
+    },
+    {
+      "id": "GUIDE-02",
+      "category": "technical_documentation",
+      "title": "Spring Boot service authorization",
+      "source": "Spring Security",
+      "url": "https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html",
+      "updated": null,
+      "findings": [
+        "V2-003"
+      ],
+      "related": [],
+      "sections": [
+        "Spring Security supports authorization decisions on method calls. Confirm method security is enabled in the configuration used by the running application.",
+        "Place the refund permission check before the write. Evaluate both the operator permission and the target account. Ensure calls pass through the secured Spring bean.",
+        "Exercise authorized, unauthorized and same-class call paths. A direct unit test of an unproxied object can miss security interception. Match annotations to the installed Spring Security generation."
+      ]
+    },
+    {
+      "id": "GUIDE-03",
+      "category": "technical_documentation",
+      "title": "Maven dependency mediation and upgrade review",
+      "source": "Apache Maven",
+      "url": "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html",
+      "updated": null,
+      "findings": [
+        "V2-010",
+        "V2-011",
+        "V2-012",
+        "V2-013",
+        "V2-019"
+      ],
+      "related": [],
+      "sections": [
+        "Multiple dependency paths can request different versions. Maven generally favors the nearest declaration, with declaration order breaking equal-depth ties. Dependency management can control selected versions.",
+        "Identify the introducing dependency and managed version before changing a POM. Prefer a compatible platform update for related modules and document any temporary override.",
+        "Compare the effective dependency graph and packaged runtime artifacts before and after the change. Check test-only scope, shaded copies and the distinction between management and actual inclusion."
+      ]
+    },
+    {
+      "id": "GUIDE-04",
+      "category": "technical_documentation",
+      "title": "Node.js and Express input and redirect review",
+      "source": "Express project",
+      "url": "https://expressjs.com/en/advanced/best-practice-security.html",
+      "updated": null,
+      "findings": [
+        "V2-005",
+        "V2-006",
+        "V2-007",
+        "V2-015"
+      ],
+      "related": [],
+      "sections": [
+        "Express applications must treat request values as untrusted. Redirect helpers need application-level destination checks. Security middleware complements these checks.",
+        "Parse a destination once and compare its origin with an approved set. Validate quantity fields before business logic. Render user text through a context-aware template. Apply equivalent checks in NestJS when using the Express adapter.",
+        "Test the deployed adapter and middleware order. Inspect response headers and browser rendering. A header policy alone cannot validate a URL or encode user-supplied HTML."
+      ]
+    },
+    {
+      "id": "GUIDE-05",
+      "category": "technical_documentation",
+      "title": "npm dependency audit and lockfile review",
+      "source": "npm",
+      "url": "https://docs.npmjs.com/cli/v11/commands/npm-audit/",
+      "updated": "2026-03-18",
+      "findings": [
+        "V2-014",
+        "V2-015",
+        "V2-016"
+      ],
+      "related": [],
+      "sections": [
+        "An npm audit reports dependency advisories with information from the configured registry. Automatic remediation can perform a full installation and may leave findings requiring review.",
+        "Use only an authorized registry and review what dependency metadata leaves the environment. Compare proposed version changes and identify major upgrades before accepting a lockfile update.",
+        "Review lifecycle scripts and dependency changes in an isolated environment. Verify with the project npm version and repeat the audit. A reporting threshold affects exit status and does not resolve a finding."
+      ]
+    },
+    {
+      "id": "GUIDE-06",
+      "category": "technical_documentation",
+      "title": "Python Django template and query boundaries",
+      "source": "Django Software Foundation",
+      "url": "https://docs.djangoproject.com/en/5.2/topics/security/",
+      "updated": null,
+      "findings": [
+        "V2-008",
+        "V2-009",
+        "V2-018"
+      ],
+      "related": [],
+      "sections": [
+        "Django templates escape many HTML characters automatically. Custom filters and helpers that mark output safe can bypass that protection. Query parameters and HTML encoding solve separate problems.",
+        "Keep submitted headlines as ordinary strings, quote attributes and review custom tag output. Scope payslip queries to authorized records before rendering. Check numeric formatting limits independently.",
+        "Render representative pages through the real template engine and compare access across demo users. This reference is for Django 5.2. Check version-specific behavior before applying it to the 4.2 example."
+      ]
+    },
+    {
+      "id": "GUIDE-07",
+      "category": "technical_documentation",
+      "title": "Python pip artifact integrity",
+      "source": "Python Packaging Authority",
+      "url": "https://pip.pypa.io/en/stable/topics/secure-installs/",
+      "updated": null,
+      "findings": [
+        "V2-017",
+        "V2-018",
+        "V2-020"
+      ],
+      "related": [],
+      "sections": [
+        "Hash-checking mode requires a complete set of approved hashes, including dependencies. Restricting installation to binary distributions can avoid unreviewed source builds.",
+        "Prepare a reviewed dependency set for the target interpreter. Pin direct and indirect requirements and record hashes obtained through an approved channel. Include artifacts for each supported platform.",
+        "Validate the locked set in isolation. Missing wheels can prevent installation on some platforms. A matching hash establishes artifact identity while advisory review determines vulnerability status."
+      ]
+    },
+    {
+      "id": "GUIDE-08",
+      "category": "technical_documentation",
+      "title": "AWS SDK for Java migration boundaries",
+      "source": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/migration-whats-different.html",
+      "updated": null,
+      "findings": [
+        "V2-019"
+      ],
+      "related": [],
+      "sections": [
+        "SDK 1.x uses the com.amazonaws namespace and SDK 2.x uses software.amazon.awssdk. A service name containing v2 inside a legacy namespace does not establish SDK generation.",
+        "Inventory imports and build coordinates, including indirect v1 clients. Plan changes to client construction and transfer code separately from the historical S3 patch.",
+        "Verify credentials resolution with a test identity, region selection, transfer completion and error cleanup. Check the packaged artifact for residual v1 libraries."
+      ]
+    },
+    {
+      "id": "GUIDE-09",
+      "category": "technical_documentation",
+      "title": "AWS Encryption SDK data key caching for Python",
+      "source": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/data-caching-details.html",
+      "updated": null,
+      "findings": [
+        "V2-020"
+      ],
+      "related": [],
+      "sections": [
+        "A caching cryptographic materials manager uses several attributes including a partition name to identify reusable materials. Reuse changes the lifetime of sensitive material.",
+        "Inventory the policies of every client sharing a cache. Separate partitions by security requirement and evaluate whether caching is needed. Limit reuse by age and workload.",
+        "Check both cache misses and hits with synthetic records. Confirm compatibility with the installed SDK and commitment policy. Never include plaintext data keys or customer payloads in traces."
+      ]
+    },
+    {
+      "id": "POLICY-01",
+      "category": "enterprise_policies",
+      "title": "Vulnerability remediation service levels",
+      "source": "SecureFix AI fictional training organization",
+      "url": null,
+      "updated": null,
+      "findings": [
+        "V2-001",
+        "V2-002",
+        "V2-003",
+        "V2-004",
+        "V2-005",
+        "V2-006",
+        "V2-007",
+        "V2-008",
+        "V2-009",
+        "V2-010",
+        "V2-011",
+        "V2-012",
+        "V2-013",
+        "V2-014",
+        "V2-015",
+        "V2-016",
+        "V2-017",
+        "V2-018",
+        "V2-019",
+        "V2-020"
+      ],
+      "related": [],
+      "sections": [
+        "Triage starts at the first recorded discovery in UTC. The engineering owner confirms severity, exposure and scope. Duplicate imports retain the earliest discovery time.",
+        "Critical findings require acknowledgement within 4 hours and remediation within 3 calendar days. High findings require 1 day and 7 days respectively. Medium findings require 3 days and 30 days. Low findings require 7 days and 90 days.",
+        "Record the accountable owner, target date and evidence. Escalate missed targets to the fictional security lead. An exception needs a named approver, mitigation and expiry. Simulated validation cannot prove an operational SLA was met."
+      ]
+    },
+    {
+      "id": "POLICY-02",
+      "category": "enterprise_policies",
+      "title": "Human approval and change control",
+      "source": "SecureFix AI fictional training organization",
+      "url": null,
+      "updated": null,
+      "findings": [
+        "V2-001",
+        "V2-002",
+        "V2-003",
+        "V2-004",
+        "V2-005",
+        "V2-006",
+        "V2-007",
+        "V2-008",
+        "V2-009",
+        "V2-010",
+        "V2-011",
+        "V2-012",
+        "V2-013",
+        "V2-014",
+        "V2-015",
+        "V2-016",
+        "V2-017",
+        "V2-018",
+        "V2-019",
+        "V2-020"
+      ],
+      "related": [],
+      "sections": [
+        "The proposer records the finding, exact change, evidence sources, test plan, deployment window and rollback owner. Recommendations remain proposals until a reviewer decides.",
+        "An independent reviewer checks the affected component and records approval or rejection against the reviewed change. Material changes require fresh review. Emergency changes still need a named approver and a retrospective within one working day.",
+        "Retain the decision, timestamp and reason. Record risk acceptance separately with an expiry. The demo accepts typed reviewer names and cannot enforce independent identity."
+      ]
+    },
+    {
+      "id": "POLICY-03",
+      "category": "enterprise_policies",
+      "title": "Dependency upgrade and validation requirements",
+      "source": "SecureFix AI fictional training organization",
+      "url": null,
+      "updated": null,
+      "findings": [
+        "V2-010",
+        "V2-011",
+        "V2-012",
+        "V2-013",
+        "V2-014",
+        "V2-015",
+        "V2-016",
+        "V2-017",
+        "V2-018",
+        "V2-019",
+        "V2-020"
+      ],
+      "related": [],
+      "sections": [
+        "The package owner records ecosystem, exact resolved version, introducing dependency, advisory and proposed replacement. Separate the historical fix from the supported target selected today.",
+        "Verify maintained status, later advisories, runtime compatibility and artifact provenance. Review lockfile changes. Record build, unit, integration and rescan results for the same artifact.",
+        "Block promotion if a required check fails or evidence is missing. Document residual risk and seek time-limited approval for exceptions. Demo simulations count only as training records."
+      ]
+    },
+    {
+      "id": "PLAY-01",
+      "category": "remediation_playbooks",
+      "title": "SAST finding review and remediation",
+      "source": "SecureFix AI fictional training organization",
+      "url": null,
+      "updated": null,
+      "findings": [
+        "V2-001",
+        "V2-002",
+        "V2-003",
+        "V2-004",
+        "V2-005",
+        "V2-006",
+        "V2-007",
+        "V2-008",
+        "V2-009"
+      ],
+      "related": [],
+      "sections": [
+        "Confirm the module language, framework and source location. Trace untrusted data or the authorization decision to its use. If the file conflicts with the application profile, request module evidence before proposing a fix.",
+        "Choose a control at the relevant boundary. Bind query values, encode displayed text for its output context, enforce object access or validate the business range. Record the CWE mapping and expected behavior.",
+        "Use one normal case and one denied or invalid case. Review adjacent call paths and rescan the reviewed revision. Return incomplete evidence to the owner and keep the original review history."
+      ]
+    },
+    {
+      "id": "PLAY-02",
+      "category": "remediation_playbooks",
+      "title": "SCA dependency review and remediation",
+      "source": "SecureFix AI fictional training organization",
+      "url": null,
+      "updated": null,
+      "findings": [
+        "V2-010",
+        "V2-011",
+        "V2-012",
+        "V2-013",
+        "V2-014",
+        "V2-015",
+        "V2-016",
+        "V2-017",
+        "V2-018",
+        "V2-019",
+        "V2-020"
+      ],
+      "related": [],
+      "sections": [
+        "Match the ecosystem, exact package and installed version against the advisory branch. Capture the dependency path and verify any configuration prerequisites. Flag contradictory version boundaries for review.",
+        "Compare the branch patch with later advisories and supported releases. Prefer updating the introducing dependency when compatible. Document any override, its owner and removal condition.",
+        "Rebuild from reviewed inputs and compare the resolved graph with the packaged components. Repeat the scan on the artifact. Record remaining copies and reopen the finding if affected versions remain."
+      ]
+    },
+    {
+      "id": "PLAY-03",
+      "category": "remediation_playbooks",
+      "title": "Build, test, rescan and rollback",
+      "source": "SecureFix AI fictional training organization",
+      "url": null,
+      "updated": null,
+      "findings": [
+        "V2-001",
+        "V2-002",
+        "V2-003",
+        "V2-004",
+        "V2-005",
+        "V2-006",
+        "V2-007",
+        "V2-008",
+        "V2-009",
+        "V2-010",
+        "V2-011",
+        "V2-012",
+        "V2-013",
+        "V2-014",
+        "V2-015",
+        "V2-016",
+        "V2-017",
+        "V2-018",
+        "V2-019",
+        "V2-020"
+      ],
+      "related": [],
+      "sections": [
+        "Record the reviewed revision, artifact identifier, previous known-good release, configuration and recovery owner. Verify that data migrations can be reversed or restored before deployment.",
+        "Build in isolation. Stop on failure and mark later stages skipped. Run unit, integration and regression tests, then rescan the same artifact. Attach logs with sensitive fields removed and obtain release approval.",
+        "If verification fails after rollout, pause promotion, restore the approved artifact and compatible configuration, and check service health. Reopen any reintroduced vulnerability and record compensating controls. The local simulator performs none of these operational actions."
+      ]
+    }
+  ]
+}

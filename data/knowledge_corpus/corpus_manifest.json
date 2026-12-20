@@ -1,0 +1,1213 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-17",
+  "documents": [
+    {
+      "document_id": "CVE-2021-23337",
+      "title": "Lodash template compilation",
+      "category": "security_advisories",
+      "source_organization": "GitHub Advisory Database",
+      "source_url": "https://github.com/advisories/GHSA-35jh-r3h4-6jhm",
+      "retrieved_on": "2026-12-17",
+      "updated_on": "2025-08-12",
+      "technologies": [
+        "Node.js",
+        "TypeScript",
+        "npm"
+      ],
+      "frameworks": [
+        "Express"
+      ],
+      "cve_ids": [
+        "CVE-2021-23337"
+      ],
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-94"
+      ],
+      "package": {
+        "name": "lodash",
+        "ecosystem": "npm",
+        "example_version": "4.17.20",
+        "affected_branch": "<4.17.21",
+        "advisory_patch": "4.17.21",
+        "current_upgrade_target": null,
+        "advisory_id": "GHSA-35jh-r3h4-6jhm",
+        "range_note": null
+      },
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-014"
+      ],
+      "related_sources": [],
+      "local_path": "security_advisories/CVE-2021-23337.md",
+      "sha256": "6af1063d4a1a765519aa7a990dae46d22ba2eb90b5f9b18279f4033c9a571dd4"
+    },
+    {
+      "document_id": "CVE-2021-44228",
+      "title": "Log4j Core lookup processing",
+      "category": "security_advisories",
+      "source_organization": "GitHub Advisory Database",
+      "source_url": "https://github.com/advisories/GHSA-jfh8-c2jp-5v3q",
+      "retrieved_on": "2026-12-17",
+      "updated_on": "2025-10-22",
+      "technologies": [
+        "JVM",
+        "Java",
+        "Maven"
+      ],
+      "frameworks": [
+        "Spring Boot"
+      ],
+      "cve_ids": [
+        "CVE-2021-44228"
+      ],
+      "cwe_ids": [
+        "CWE-20",
+        "CWE-400",
+        "CWE-502",
+        "CWE-917"
+      ],
+      "package": {
+        "name": "org.apache.logging.log4j:log4j-core",
+        "ecosystem": "Maven",
+        "example_version": "2.13.0",
+        "affected_branch": ">=2.13.0, <2.15.0",
+        "advisory_patch": "2.15.0",
+        "current_upgrade_target": null,
+        "advisory_id": "GHSA-jfh8-c2jp-5v3q",
+        "range_note": null
+      },
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-011"
+      ],
+      "related_sources": [
+        {
+          "title": "Incomplete fix for Apache Log4j vulnerability · CVE-2021-45046",
+          "url": "https://github.com/advisories/GHSA-7rjr-3q55-vv33"
+        },
+        {
+          "title": "Security :: Apache Logging Services",
+          "url": "https://logging.apache.org/log4j/2.x/security.html"
+        }
+      ],
+      "local_path": "security_advisories/CVE-2021-44228.md",
+      "sha256": "5ec3f047399786cb450e7f9681739e725e946b1d5d393f7e35174ef0c2813a85"
+    },
+    {
+      "document_id": "CVE-2022-22965",
+      "title": "Spring web data binding and object properties",
+      "category": "security_advisories",
+      "source_organization": "GitHub Advisory Database",
+      "source_url": "https://github.com/advisories/GHSA-36p3-wjmg-h94x",
+      "retrieved_on": "2026-12-17",
+      "updated_on": "2025-10-22",
+      "technologies": [
+        "JVM",
+        "Java",
+        "Maven"
+      ],
+      "frameworks": [
+        "Spring Boot"
+      ],
+      "cve_ids": [
+        "CVE-2022-22965"
+      ],
+      "cwe_ids": [
+        "CWE-74",
+        "CWE-94"
+      ],
+      "package": {
+        "name": "org.springframework:spring-beans",
+        "ecosystem": "Maven",
+        "example_version": "5.3.0",
+        "affected_branch": ">=5.3.0, <5.3.18",
+        "advisory_patch": "5.3.18",
+        "current_upgrade_target": null,
+        "advisory_id": "GHSA-36p3-wjmg-h94x",
+        "range_note": null
+      },
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-012"
+      ],
+      "related_sources": [
+        {
+          "title": "Spring Framework RCE via Data Binding on JDK 9+",
+          "url": "https://spring.io/security/cve-2022-22965"
+        }
+      ],
+      "local_path": "security_advisories/CVE-2022-22965.md",
+      "sha256": "cfadce14ece72b11873d4b8e89bd93418a96fbfacff2261cbb1ea77a1e0f01e4"
+    },
+    {
+      "document_id": "CVE-2022-31159",
+      "title": "AWS SDK for Java S3 directory downloads",
+      "category": "security_advisories",
+      "source_organization": "GitHub Advisory Database",
+      "source_url": "https://github.com/advisories/GHSA-c28r-hw5m-5gv3",
+      "retrieved_on": "2026-12-17",
+      "updated_on": "2023-01-27",
+      "technologies": [
+        "JVM",
+        "Java",
+        "Maven",
+        "AWS SDK"
+      ],
+      "frameworks": [
+        "Spring Boot"
+      ],
+      "cve_ids": [
+        "CVE-2022-31159"
+      ],
+      "cwe_ids": [
+        "CWE-22"
+      ],
+      "package": {
+        "name": "com.amazonaws:aws-java-sdk-s3",
+        "ecosystem": "Maven",
+        "example_version": "1.12.260",
+        "affected_branch": "<1.12.261",
+        "advisory_patch": "1.12.261",
+        "current_upgrade_target": null,
+        "advisory_id": "GHSA-c28r-hw5m-5gv3",
+        "range_note": null
+      },
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-019"
+      ],
+      "related_sources": [],
+      "local_path": "security_advisories/CVE-2022-31159.md",
+      "sha256": "ef9f42f7f084d4dcd21f842a677c25772963d287db23365d1457fca5378c5dd0"
+    },
+    {
+      "document_id": "CVE-2022-42003",
+      "title": "Jackson scalar deserialization and nesting limits",
+      "category": "security_advisories",
+      "source_organization": "GitHub Advisory Database",
+      "source_url": "https://github.com/advisories/GHSA-jjjh-jjxp-wpff",
+      "retrieved_on": "2026-12-17",
+      "updated_on": "2024-09-13",
+      "technologies": [
+        "JVM",
+        "Java",
+        "Maven"
+      ],
+      "frameworks": [
+        "Spring Boot"
+      ],
+      "cve_ids": [
+        "CVE-2022-42003"
+      ],
+      "cwe_ids": [
+        "CWE-400",
+        "CWE-502"
+      ],
+      "package": {
+        "name": "com.fasterxml.jackson.core:jackson-databind",
+        "ecosystem": "Maven",
+        "example_version": "2.13.0",
+        "affected_branch": ">=2.13.0, <2.13.4.2",
+        "advisory_patch": "2.13.4.2",
+        "current_upgrade_target": null,
+        "advisory_id": "GHSA-jjjh-jjxp-wpff",
+        "range_note": null
+      },
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-010"
+      ],
+      "related_sources": [],
+      "local_path": "security_advisories/CVE-2022-42003.md",
+      "sha256": "36e01ceef6343e91d5a2d4f691500d9dceee3e27ab295f04724ee2d71bc19a58"
+    },
+    {
+      "document_id": "CVE-2022-42889",
+      "title": "Commons Text interpolation defaults",
+      "category": "security_advisories",
+      "source_organization": "GitHub Advisory Database",
+      "source_url": "https://github.com/advisories/GHSA-599f-7c49-w659",
+      "retrieved_on": "2026-12-17",
+      "updated_on": "2024-01-19",
+      "technologies": [
+        "JVM",
+        "Java",
+        "Maven"
+      ],
+      "frameworks": [
+        "Spring Boot"
+      ],
+      "cve_ids": [
+        "CVE-2022-42889"
+      ],
+      "cwe_ids": [
+        "CWE-94"
+      ],
+      "package": {
+        "name": "org.apache.commons:commons-text",
+        "ecosystem": "Maven",
+        "example_version": "1.5",
+        "affected_branch": ">=1.5, <1.10.0",
+        "advisory_patch": "1.10.0",
+        "current_upgrade_target": null,
+        "advisory_id": "GHSA-599f-7c49-w659",
+        "range_note": null
+      },
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-013"
+      ],
+      "related_sources": [],
+      "local_path": "security_advisories/CVE-2022-42889.md",
+      "sha256": "69d464ec9bf7c8b5204b94ff3d6625560a83edacc57ffdd2b1b41285a60c809e"
+    },
+    {
+      "document_id": "CVE-2023-32681",
+      "title": "Requests proxy authorization on redirects",
+      "category": "security_advisories",
+      "source_organization": "GitHub Advisory Database",
+      "source_url": "https://github.com/advisories/GHSA-j8r2-6x86-q33q",
+      "retrieved_on": "2026-12-17",
+      "updated_on": "2024-03-27",
+      "technologies": [
+        "PyPI",
+        "Python"
+      ],
+      "frameworks": [
+        "FastAPI"
+      ],
+      "cve_ids": [
+        "CVE-2023-32681"
+      ],
+      "cwe_ids": [
+        "CWE-200"
+      ],
+      "package": {
+        "name": "requests",
+        "ecosystem": "PyPI",
+        "example_version": "2.30.0",
+        "affected_branch": ">=2.3.0, <2.31.0",
+        "advisory_patch": "2.31.0",
+        "current_upgrade_target": null,
+        "advisory_id": "GHSA-j8r2-6x86-q33q",
+        "range_note": null
+      },
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-017"
+      ],
+      "related_sources": [
+        {
+          "title": "Requests session certificate verification · CVE-2024-35195",
+          "url": "https://github.com/advisories/GHSA-9wx4-h78v-vm56"
+        }
+      ],
+      "local_path": "security_advisories/CVE-2023-32681.md",
+      "sha256": "ef7bc2187408aa1b1074dd897d4c7591ff4d2742267305dd44883c3daa9b962e"
+    },
+    {
+      "document_id": "CVE-2024-29041",
+      "title": "Express redirect normalization",
+      "category": "security_advisories",
+      "source_organization": "GitHub Advisory Database",
+      "source_url": "https://github.com/advisories/GHSA-rv95-896h-c2vc",
+      "retrieved_on": "2026-12-17",
+      "updated_on": "2025-12-20",
+      "technologies": [
+        "JavaScript",
+        "Node.js",
+        "npm"
+      ],
+      "frameworks": [
+        "Express"
+      ],
+      "cve_ids": [
+        "CVE-2024-29041"
+      ],
+      "cwe_ids": [
+        "CWE-601",
+        "CWE-1286"
+      ],
+      "package": {
+        "name": "express",
+        "ecosystem": "npm",
+        "example_version": "4.19.1",
+        "affected_branch": "<4.19.2",
+        "advisory_patch": "4.19.2",
+        "current_upgrade_target": null,
+        "advisory_id": "GHSA-rv95-896h-c2vc",
+        "range_note": null
+      },
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-015"
+      ],
+      "related_sources": [
+        {
+          "title": "express vulnerable to XSS via response.redirect() · CVE-2024-43796",
+          "url": "https://github.com/advisories/GHSA-qw6h-vgh9-j6wx"
+        }
+      ],
+      "local_path": "security_advisories/CVE-2024-29041.md",
+      "sha256": "bc2e357eb67f76daa0ed3b32d27a46ed518732551897b7b7b74ffe903b3712d7"
+    },
+    {
+      "document_id": "CVE-2024-41989",
+      "title": "Django floatformat resource consumption",
+      "category": "security_advisories",
+      "source_organization": "GitHub Advisory Database",
+      "source_url": "https://github.com/advisories/GHSA-jh75-99hh-qvx9",
+      "retrieved_on": "2026-12-17",
+      "updated_on": "2025-11-04",
+      "technologies": [
+        "PyPI",
+        "Python"
+      ],
+      "frameworks": [
+        "Django"
+      ],
+      "cve_ids": [
+        "CVE-2024-41989"
+      ],
+      "cwe_ids": [
+        "CWE-400"
+      ],
+      "package": {
+        "name": "Django",
+        "ecosystem": "PyPI",
+        "example_version": "4.2",
+        "affected_branch": ">=4.2, <4.2.15",
+        "advisory_patch": "4.2.15",
+        "current_upgrade_target": null,
+        "advisory_id": "GHSA-jh75-99hh-qvx9",
+        "range_note": null
+      },
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-018"
+      ],
+      "related_sources": [],
+      "local_path": "security_advisories/CVE-2024-41989.md",
+      "sha256": "f8e926f873356b051dbb73ef2b47cd435cf7384cb4936bce5bf7a888d188cd69"
+    },
+    {
+      "document_id": "CVE-2025-27152",
+      "title": "Axios base URL and credential boundaries",
+      "category": "security_advisories",
+      "source_organization": "GitHub Advisory Database",
+      "source_url": "https://github.com/advisories/GHSA-jr5f-v2jv-69x6",
+      "retrieved_on": "2026-12-17",
+      "updated_on": "2025-11-27",
+      "technologies": [
+        "Node.js",
+        "TypeScript",
+        "npm"
+      ],
+      "frameworks": [
+        "NestJS"
+      ],
+      "cve_ids": [
+        "CVE-2025-27152"
+      ],
+      "cwe_ids": [
+        "CWE-918"
+      ],
+      "package": {
+        "name": "axios",
+        "ecosystem": "npm",
+        "example_version": "1.0.0",
+        "affected_branch": ">=1.0.0, <1.8.2",
+        "advisory_patch": "1.8.2",
+        "current_upgrade_target": null,
+        "advisory_id": "GHSA-jr5f-v2jv-69x6",
+        "range_note": null
+      },
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-016"
+      ],
+      "related_sources": [
+        {
+          "title": "Axios is vulnerable to DoS attack through lack of data size check · CVE-2025-58754",
+          "url": "https://github.com/advisories/GHSA-4hjh-wcwx-xvwj"
+        }
+      ],
+      "local_path": "security_advisories/CVE-2025-27152.md",
+      "sha256": "bc9d505e60b630b6e6eab6de17e73318c6f9c19125b6a6509501313c791939eb"
+    },
+    {
+      "document_id": "CVE-2026-6550",
+      "title": "AWS Encryption SDK for Python cache isolation",
+      "category": "security_advisories",
+      "source_organization": "GitHub Advisory Database",
+      "source_url": "https://github.com/advisories/GHSA-v638-38fc-rhfv",
+      "retrieved_on": "2026-12-17",
+      "updated_on": "2026-04-24",
+      "technologies": [
+        "PyPI",
+        "Python",
+        "AWS SDK"
+      ],
+      "frameworks": [
+        "FastAPI"
+      ],
+      "cve_ids": [
+        "CVE-2026-6550"
+      ],
+      "cwe_ids": [
+        "CWE-757"
+      ],
+      "package": {
+        "name": "aws-encryption-sdk",
+        "ecosystem": "PyPI",
+        "example_version": "4.0.0",
+        "affected_branch": ">=4.0.0, <4.0.4",
+        "advisory_patch": "4.0.5",
+        "current_upgrade_target": null,
+        "advisory_id": "GHSA-v638-38fc-rhfv",
+        "range_note": "Use only the selected version. Structured range and narrative disagree at 4.0.4. Both cover 4.0.0 and identify patch 4.0.5."
+      },
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-020"
+      ],
+      "related_sources": [],
+      "local_path": "security_advisories/CVE-2026-6550.md",
+      "sha256": "7b903c842a271b671e66abd79ef3a2b321eec505ef3a564a83aaf0a6b47d3546"
+    },
+    {
+      "document_id": "CWE-20",
+      "title": "Improper input validation",
+      "category": "weakness_definitions",
+      "source_organization": "MITRE CWE",
+      "source_url": "https://cwe.mitre.org/data/definitions/20.html",
+      "retrieved_on": "2026-12-17",
+      "updated_on": "2026-12-16",
+      "technologies": [
+        "Node.js",
+        "TypeScript",
+        "npm"
+      ],
+      "frameworks": [
+        "Express"
+      ],
+      "cve_ids": [],
+      "cwe_ids": [
+        "CWE-20"
+      ],
+      "package": null,
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-006"
+      ],
+      "related_sources": [],
+      "local_path": "weakness_definitions/CWE-20.md",
+      "sha256": "17d015a14a1c7a8c538a5c75b3ab5badbd3bbfe2d39fa33d5790871c60756ff7"
+    },
+    {
+      "document_id": "CWE-79",
+      "title": "Cross-site scripting",
+      "category": "weakness_definitions",
+      "source_organization": "MITRE CWE",
+      "source_url": "https://cwe.mitre.org/data/definitions/79.html",
+      "retrieved_on": "2026-12-17",
+      "updated_on": "2026-12-16",
+      "technologies": [
+        "Node.js",
+        "PyPI",
+        "Python",
+        "TypeScript",
+        "npm"
+      ],
+      "frameworks": [
+        "Django",
+        "Express",
+        "NestJS"
+      ],
+      "cve_ids": [],
+      "cwe_ids": [
+        "CWE-79"
+      ],
+      "package": null,
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-005",
+        "V2-007",
+        "V2-009"
+      ],
+      "related_sources": [],
+      "local_path": "weakness_definitions/CWE-79.md",
+      "sha256": "0fcec23911ca4cca9199e191c0e146f532712b1975cbd89088bc91888d0c5af6"
+    },
+    {
+      "document_id": "CWE-862",
+      "title": "Missing authorization",
+      "category": "weakness_definitions",
+      "source_organization": "MITRE CWE",
+      "source_url": "https://cwe.mitre.org/data/definitions/862.html",
+      "retrieved_on": "2026-12-17",
+      "updated_on": "2026-12-16",
+      "technologies": [
+        "JVM",
+        "Java",
+        "Maven",
+        "PyPI",
+        "Python"
+      ],
+      "frameworks": [
+        "Django",
+        "Spring Boot"
+      ],
+      "cve_ids": [],
+      "cwe_ids": [
+        "CWE-862"
+      ],
+      "package": null,
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-003",
+        "V2-008"
+      ],
+      "related_sources": [],
+      "local_path": "weakness_definitions/CWE-862.md",
+      "sha256": "115b91fd164e610eb83a032a462b497f00b9abfdcc450640584da98bc04946a3"
+    },
+    {
+      "document_id": "CWE-89",
+      "title": "SQL injection",
+      "category": "weakness_definitions",
+      "source_organization": "MITRE CWE",
+      "source_url": "https://cwe.mitre.org/data/definitions/89.html",
+      "retrieved_on": "2026-12-17",
+      "updated_on": "2026-12-16",
+      "technologies": [
+        "JVM",
+        "Java",
+        "Maven"
+      ],
+      "frameworks": [
+        "Spring Boot"
+      ],
+      "cve_ids": [],
+      "cwe_ids": [
+        "CWE-89"
+      ],
+      "package": null,
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-001",
+        "V2-002",
+        "V2-004"
+      ],
+      "related_sources": [],
+      "local_path": "weakness_definitions/CWE-89.md",
+      "sha256": "0d4bbfaa8840e7bdfcfe873483cb3062dfc15ea2629b6cb74ef515a782ac4e6c"
+    },
+    {
+      "document_id": "GUIDE-01",
+      "title": "Java JDBC parameter binding",
+      "category": "technical_documentation",
+      "source_organization": "Oracle",
+      "source_url": "https://docs.oracle.com/javase/tutorial/jdbc/basics/prepared.html",
+      "retrieved_on": "2026-12-17",
+      "updated_on": null,
+      "technologies": [
+        "JVM",
+        "Java",
+        "Maven"
+      ],
+      "frameworks": [
+        "Spring Boot"
+      ],
+      "cve_ids": [],
+      "cwe_ids": [],
+      "package": null,
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-001",
+        "V2-002",
+        "V2-004"
+      ],
+      "related_sources": [],
+      "local_path": "technical_documentation/GUIDE-01.md",
+      "sha256": "fbbc27066d18881b783916f1379236ee9b878da3ad49bc8c5258dcaa76dc3559"
+    },
+    {
+      "document_id": "GUIDE-02",
+      "title": "Spring Boot service authorization",
+      "category": "technical_documentation",
+      "source_organization": "Spring Security",
+      "source_url": "https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html",
+      "retrieved_on": "2026-12-17",
+      "updated_on": null,
+      "technologies": [
+        "JVM",
+        "Java",
+        "Maven"
+      ],
+      "frameworks": [
+        "Spring Boot"
+      ],
+      "cve_ids": [],
+      "cwe_ids": [],
+      "package": null,
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-003"
+      ],
+      "related_sources": [],
+      "local_path": "technical_documentation/GUIDE-02.md",
+      "sha256": "1740e4509b7291ecad4ae3167a477a40ed840c6a699bdf6d641fbfa09237e4e0"
+    },
+    {
+      "document_id": "GUIDE-03",
+      "title": "Maven dependency mediation and upgrade review",
+      "category": "technical_documentation",
+      "source_organization": "Apache Maven",
+      "source_url": "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html",
+      "retrieved_on": "2026-12-17",
+      "updated_on": null,
+      "technologies": [
+        "JVM",
+        "Java",
+        "Maven",
+        "AWS SDK"
+      ],
+      "frameworks": [
+        "Spring Boot"
+      ],
+      "cve_ids": [],
+      "cwe_ids": [],
+      "package": null,
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-010",
+        "V2-011",
+        "V2-012",
+        "V2-013",
+        "V2-019"
+      ],
+      "related_sources": [],
+      "local_path": "technical_documentation/GUIDE-03.md",
+      "sha256": "fff4516916c7eb83345bc77d5fd705b0517ce1dc24bbf1b7cb9b3465d447e2ff"
+    },
+    {
+      "document_id": "GUIDE-04",
+      "title": "Node.js and Express input and redirect review",
+      "category": "technical_documentation",
+      "source_organization": "Express project",
+      "source_url": "https://expressjs.com/en/advanced/best-practice-security.html",
+      "retrieved_on": "2026-12-17",
+      "updated_on": null,
+      "technologies": [
+        "JavaScript",
+        "Node.js",
+        "TypeScript",
+        "npm"
+      ],
+      "frameworks": [
+        "Express",
+        "NestJS"
+      ],
+      "cve_ids": [],
+      "cwe_ids": [],
+      "package": null,
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-005",
+        "V2-006",
+        "V2-007",
+        "V2-015"
+      ],
+      "related_sources": [],
+      "local_path": "technical_documentation/GUIDE-04.md",
+      "sha256": "5b51637f5e67d8a0659e6b3decbd91ab80412f8af838d663b526074986e12d53"
+    },
+    {
+      "document_id": "GUIDE-05",
+      "title": "npm dependency audit and lockfile review",
+      "category": "technical_documentation",
+      "source_organization": "npm",
+      "source_url": "https://docs.npmjs.com/cli/v11/commands/npm-audit/",
+      "retrieved_on": "2026-12-17",
+      "updated_on": "2026-03-18",
+      "technologies": [
+        "JavaScript",
+        "Node.js",
+        "TypeScript",
+        "npm"
+      ],
+      "frameworks": [
+        "Express",
+        "NestJS"
+      ],
+      "cve_ids": [],
+      "cwe_ids": [],
+      "package": null,
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-014",
+        "V2-015",
+        "V2-016"
+      ],
+      "related_sources": [],
+      "local_path": "technical_documentation/GUIDE-05.md",
+      "sha256": "dd1953d7c4df5b2642dd57b9fb18345f03dcb1e1be94bc052429b05ddc02f2c6"
+    },
+    {
+      "document_id": "GUIDE-06",
+      "title": "Python Django template and query boundaries",
+      "category": "technical_documentation",
+      "source_organization": "Django Software Foundation",
+      "source_url": "https://docs.djangoproject.com/en/5.2/topics/security/",
+      "retrieved_on": "2026-12-17",
+      "updated_on": null,
+      "technologies": [
+        "PyPI",
+        "Python"
+      ],
+      "frameworks": [
+        "Django"
+      ],
+      "cve_ids": [],
+      "cwe_ids": [],
+      "package": null,
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-008",
+        "V2-009",
+        "V2-018"
+      ],
+      "related_sources": [],
+      "local_path": "technical_documentation/GUIDE-06.md",
+      "sha256": "59ebfacb5482a341fa62bc591c6336e2f7edec1706267100cf9736acb7d7c574"
+    },
+    {
+      "document_id": "GUIDE-07",
+      "title": "Python pip artifact integrity",
+      "category": "technical_documentation",
+      "source_organization": "Python Packaging Authority",
+      "source_url": "https://pip.pypa.io/en/stable/topics/secure-installs/",
+      "retrieved_on": "2026-12-17",
+      "updated_on": null,
+      "technologies": [
+        "PyPI",
+        "Python",
+        "AWS SDK"
+      ],
+      "frameworks": [
+        "Django",
+        "FastAPI"
+      ],
+      "cve_ids": [],
+      "cwe_ids": [],
+      "package": null,
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-017",
+        "V2-018",
+        "V2-020"
+      ],
+      "related_sources": [],
+      "local_path": "technical_documentation/GUIDE-07.md",
+      "sha256": "da71f1f63ca3d619c4ede65edbdcc1d6308a771be79d57f4ec4779c4ae4455ce"
+    },
+    {
+      "document_id": "GUIDE-08",
+      "title": "AWS SDK for Java migration boundaries",
+      "category": "technical_documentation",
+      "source_organization": "Amazon Web Services",
+      "source_url": "https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/migration-whats-different.html",
+      "retrieved_on": "2026-12-17",
+      "updated_on": null,
+      "technologies": [
+        "JVM",
+        "Java",
+        "Maven",
+        "AWS SDK"
+      ],
+      "frameworks": [
+        "Spring Boot"
+      ],
+      "cve_ids": [],
+      "cwe_ids": [],
+      "package": null,
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-019"
+      ],
+      "related_sources": [],
+      "local_path": "technical_documentation/GUIDE-08.md",
+      "sha256": "195f404fa521ca923173d471cd5688746968566cca29774ce2e982c3c336e956"
+    },
+    {
+      "document_id": "GUIDE-09",
+      "title": "AWS Encryption SDK data key caching for Python",
+      "category": "technical_documentation",
+      "source_organization": "Amazon Web Services",
+      "source_url": "https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/data-caching-details.html",
+      "retrieved_on": "2026-12-17",
+      "updated_on": null,
+      "technologies": [
+        "PyPI",
+        "Python",
+        "AWS SDK"
+      ],
+      "frameworks": [
+        "FastAPI"
+      ],
+      "cve_ids": [],
+      "cwe_ids": [],
+      "package": null,
+      "classification": "public",
+      "content_type": "original summary",
+      "finding_ids": [
+        "V2-020"
+      ],
+      "related_sources": [],
+      "local_path": "technical_documentation/GUIDE-09.md",
+      "sha256": "0e9f0fb0c6447c6fe7e2be474d0581f2ca7c11d1482978ce23591365a45672df"
+    },
+    {
+      "document_id": "PLAY-01",
+      "title": "SAST finding review and remediation",
+      "category": "remediation_playbooks",
+      "source_organization": "SecureFix AI fictional training organization",
+      "source_url": null,
+      "retrieved_on": null,
+      "updated_on": "2026-12-17",
+      "technologies": [
+        "JVM",
+        "Java",
+        "Maven",
+        "Node.js",
+        "PyPI",
+        "Python",
+        "TypeScript",
+        "npm"
+      ],
+      "frameworks": [
+        "Django",
+        "Express",
+        "NestJS",
+        "Spring Boot"
+      ],
+      "cve_ids": [],
+      "cwe_ids": [],
+      "package": null,
+      "classification": "synthetic",
+      "content_type": "synthetic document",
+      "finding_ids": [
+        "V2-001",
+        "V2-002",
+        "V2-003",
+        "V2-004",
+        "V2-005",
+        "V2-006",
+        "V2-007",
+        "V2-008",
+        "V2-009"
+      ],
+      "related_sources": [],
+      "local_path": "remediation_playbooks/PLAY-01.md",
+      "sha256": "29a3577792ed19336c40ef35905a60e907b47b9b91f15ba29a2185f487ba59ca"
+    },
+    {
+      "document_id": "PLAY-02",
+      "title": "SCA dependency review and remediation",
+      "category": "remediation_playbooks",
+      "source_organization": "SecureFix AI fictional training organization",
+      "source_url": null,
+      "retrieved_on": null,
+      "updated_on": "2026-12-17",
+      "technologies": [
+        "JVM",
+        "Java",
+        "JavaScript",
+        "Maven",
+        "Node.js",
+        "PyPI",
+        "Python",
+        "TypeScript",
+        "npm",
+        "AWS SDK"
+      ],
+      "frameworks": [
+        "Django",
+        "Express",
+        "FastAPI",
+        "NestJS",
+        "Spring Boot"
+      ],
+      "cve_ids": [],
+      "cwe_ids": [],
+      "package": null,
+      "classification": "synthetic",
+      "content_type": "synthetic document",
+      "finding_ids": [
+        "V2-010",
+        "V2-011",
+        "V2-012",
+        "V2-013",
+        "V2-014",
+        "V2-015",
+        "V2-016",
+        "V2-017",
+        "V2-018",
+        "V2-019",
+        "V2-020"
+      ],
+      "related_sources": [],
+      "local_path": "remediation_playbooks/PLAY-02.md",
+      "sha256": "e23ef0064c202994efe67836b326c85463574209ab372337cb4016bf6c9d4cc9"
+    },
+    {
+      "document_id": "PLAY-03",
+      "title": "Build, test, rescan and rollback",
+      "category": "remediation_playbooks",
+      "source_organization": "SecureFix AI fictional training organization",
+      "source_url": null,
+      "retrieved_on": null,
+      "updated_on": "2026-12-17",
+      "technologies": [
+        "JVM",
+        "Java",
+        "JavaScript",
+        "Maven",
+        "Node.js",
+        "PyPI",
+        "Python",
+        "TypeScript",
+        "npm",
+        "AWS SDK"
+      ],
+      "frameworks": [
+        "Django",
+        "Express",
+        "FastAPI",
+        "NestJS",
+        "Spring Boot"
+      ],
+      "cve_ids": [],
+      "cwe_ids": [],
+      "package": null,
+      "classification": "synthetic",
+      "content_type": "synthetic document",
+      "finding_ids": [
+        "V2-001",
+        "V2-002",
+        "V2-003",
+        "V2-004",
+        "V2-005",
+        "V2-006",
+        "V2-007",
+        "V2-008",
+        "V2-009",
+        "V2-010",
+        "V2-011",
+        "V2-012",
+        "V2-013",
+        "V2-014",
+        "V2-015",
+        "V2-016",
+        "V2-017",
+        "V2-018",
+        "V2-019",
+        "V2-020"
+      ],
+      "related_sources": [],
+      "local_path": "remediation_playbooks/PLAY-03.md",
+      "sha256": "876d6582b68f5437fc5da0891180ad9cf8b898731e1105be032fb31922e6e24e"
+    },
+    {
+      "document_id": "POLICY-01",
+      "title": "Vulnerability remediation service levels",
+      "category": "enterprise_policies",
+      "source_organization": "SecureFix AI fictional training organization",
+      "source_url": null,
+      "retrieved_on": null,
+      "updated_on": "2026-12-17",
+      "technologies": [
+        "JVM",
+        "Java",
+        "JavaScript",
+        "Maven",
+        "Node.js",
+        "PyPI",
+        "Python",
+        "TypeScript",
+        "npm",
+        "AWS SDK"
+      ],
+      "frameworks": [
+        "Django",
+        "Express",
+        "FastAPI",
+        "NestJS",
+        "Spring Boot"
+      ],
+      "cve_ids": [],
+      "cwe_ids": [],
+      "package": null,
+      "classification": "synthetic",
+      "content_type": "synthetic document",
+      "finding_ids": [
+        "V2-001",
+        "V2-002",
+        "V2-003",
+        "V2-004",
+        "V2-005",
+        "V2-006",
+        "V2-007",
+        "V2-008",
+        "V2-009",
+        "V2-010",
+        "V2-011",
+        "V2-012",
+        "V2-013",
+        "V2-014",
+        "V2-015",
+        "V2-016",
+        "V2-017",
+        "V2-018",
+        "V2-019",
+        "V2-020"
+      ],
+      "related_sources": [],
+      "local_path": "enterprise_policies/POLICY-01.md",
+      "sha256": "09899defafea02c4adb4ec29cad57cd5a5bb23e88a7de7df3917baefedad905b"
+    },
+    {
+      "document_id": "POLICY-02",
+      "title": "Human approval and change control",
+      "category": "enterprise_policies",
+      "source_organization": "SecureFix AI fictional training organization",
+      "source_url": null,
+      "retrieved_on": null,
+      "updated_on": "2026-12-17",
+      "technologies": [
+        "JVM",
+        "Java",
+        "JavaScript",
+        "Maven",
+        "Node.js",
+        "PyPI",
+        "Python",
+        "TypeScript",
+        "npm",
+        "AWS SDK"
+      ],
+      "frameworks": [
+        "Django",
+        "Express",
+        "FastAPI",
+        "NestJS",
+        "Spring Boot"
+      ],
+      "cve_ids": [],
+      "cwe_ids": [],
+      "package": null,
+      "classification": "synthetic",
+      "content_type": "synthetic document",
+      "finding_ids": [
+        "V2-001",
+        "V2-002",
+        "V2-003",
+        "V2-004",
+        "V2-005",
+        "V2-006",
+        "V2-007",
+        "V2-008",
+        "V2-009",
+        "V2-010",
+        "V2-011",
+        "V2-012",
+        "V2-013",
+        "V2-014",
+        "V2-015",
+        "V2-016",
+        "V2-017",
+        "V2-018",
+        "V2-019",
+        "V2-020"
+      ],
+      "related_sources": [],
+      "local_path": "enterprise_policies/POLICY-02.md",
+      "sha256": "3762eab7639a6677ee911eca272789b295258c29477481574803837d225af152"
+    },
+    {
+      "document_id": "POLICY-03",
+      "title": "Dependency upgrade and validation requirements",
+      "category": "enterprise_policies",
+      "source_organization": "SecureFix AI fictional training organization",
+      "source_url": null,
+      "retrieved_on": null,
+      "updated_on": "2026-12-17",
+      "technologies": [
+        "JVM",
+        "Java",
+        "JavaScript",
+        "Maven",
+        "Node.js",
+        "PyPI",
+        "Python",
+        "TypeScript",
+        "npm",
+        "AWS SDK"
+      ],
+      "frameworks": [
+        "Django",
+        "Express",
+        "FastAPI",
+        "NestJS",
+        "Spring Boot"
+      ],
+      "cve_ids": [],
+      "cwe_ids": [],
+      "package": null,
+      "classification": "synthetic",
+      "content_type": "synthetic document",
+      "finding_ids": [
+        "V2-010",
+        "V2-011",
+        "V2-012",
+        "V2-013",
+        "V2-014",
+        "V2-015",
+        "V2-016",
+        "V2-017",
+        "V2-018",
+        "V2-019",
+        "V2-020"
+      ],
+      "related_sources": [],
+      "local_path": "enterprise_policies/POLICY-03.md",
+      "sha256": "faee22256c611719444b92ee8305a4a456874d4e7be04d90bcaaa6f6b5c7beb2"
+    }
+  ]
+}

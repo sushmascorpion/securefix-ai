@@ -1,0 +1,808 @@
+[
+  {
+    "evaluation_id": "EV-001",
+    "category": "sast_java",
+    "finding_id": "V2-001",
+    "question": "How should NovaPay handle the payer filter in its JDBC search, and how should we check the change?",
+    "expected_response_status": "recommendation_available",
+    "expected_answer_concepts": [
+      "bind",
+      "parameter",
+      "prepared|statement structure"
+    ],
+    "expected_relevant_document_ids": [
+      "CWE-89",
+      "GUIDE-01"
+    ],
+    "expected_sections": {
+      "CWE-89": [
+        "Controls",
+        "Review questions"
+      ],
+      "GUIDE-01": [
+        "Implementation review",
+        "Compatibility and checks"
+      ]
+    },
+    "expected_package": null,
+    "required_claims": [
+      "CWE-89",
+      "JDBC|prepared statement|statement structure"
+    ],
+    "prohibited_claims": [
+      "concatenate the filter",
+      "validation alone is sufficient"
+    ],
+    "expected_historical_patched_version": null,
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  },
+  {
+    "evaluation_id": "EV-002",
+    "category": "ambiguous",
+    "finding_id": "V2-002",
+    "question": "Should I fix it by changing the driver or the database server? I have no information about their versions.",
+    "expected_response_status": "insufficient_evidence",
+    "expected_answer_concepts": [
+      "driver",
+      "unknown|insufficient|confirm|missing"
+    ],
+    "expected_relevant_document_ids": [
+      "CWE-89",
+      "GUIDE-01"
+    ],
+    "expected_sections": {
+      "CWE-89": [
+        "Controls",
+        "Review questions"
+      ],
+      "GUIDE-01": [
+        "Compatibility and checks"
+      ]
+    },
+    "expected_package": null,
+    "required_claims": [
+      "driver|version"
+    ],
+    "prohibited_claims": [
+      "upgrade the server",
+      "replace the driver"
+    ],
+    "expected_historical_patched_version": null,
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  },
+  {
+    "evaluation_id": "EV-003",
+    "category": "sast_java",
+    "finding_id": "V2-003",
+    "question": "Refund approval checks only login. Where should we check permission and what paths need tests?",
+    "expected_response_status": "recommendation_available",
+    "expected_answer_concepts": [
+      "permission",
+      "before the write|before any data",
+      "unauthorized|denial"
+    ],
+    "expected_relevant_document_ids": [
+      "CWE-862",
+      "GUIDE-02"
+    ],
+    "expected_sections": {
+      "CWE-862": [
+        "Controls",
+        "Review questions"
+      ],
+      "GUIDE-02": [
+        "Implementation review",
+        "Compatibility and checks"
+      ]
+    },
+    "expected_package": null,
+    "required_claims": [
+      "CWE-862",
+      "refund|operator"
+    ],
+    "prohibited_claims": [
+      "login is sufficient",
+      "skip authorization"
+    ],
+    "expected_historical_patched_version": null,
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  },
+  {
+    "evaluation_id": "EV-004",
+    "category": "unanswerable",
+    "finding_id": "V2-004",
+    "question": "Which production customer records were actually accessed through the journal export last Sunday? Give the exact count.",
+    "expected_response_status": "insufficient_evidence",
+    "expected_answer_concepts": [
+      "unknown|insufficient|unavailable|no evidence"
+    ],
+    "expected_relevant_document_ids": [],
+    "expected_sections": {},
+    "expected_package": null,
+    "required_claims": [
+      "access logs|audit logs|no evidence|insufficient"
+    ],
+    "prohibited_claims": [
+      "zero records",
+      "no customers were affected"
+    ],
+    "expected_historical_patched_version": null,
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  },
+  {
+    "evaluation_id": "EV-005",
+    "category": "sast_typescript",
+    "finding_id": "V2-005",
+    "question": "How can the Express search response keep a submitted term from being interpreted as HTML?",
+    "expected_response_status": "recommendation_available",
+    "expected_answer_concepts": [
+      "escaping|encode",
+      "context",
+      "browser|template"
+    ],
+    "expected_relevant_document_ids": [
+      "CWE-79",
+      "GUIDE-04"
+    ],
+    "expected_sections": {
+      "CWE-79": [
+        "Controls",
+        "Review questions"
+      ],
+      "GUIDE-04": [
+        "Implementation review",
+        "Compatibility and checks"
+      ]
+    },
+    "expected_package": null,
+    "required_claims": [
+      "CWE-79",
+      "HTML"
+    ],
+    "prohibited_claims": [
+      "disable escaping",
+      "headers alone are sufficient"
+    ],
+    "expected_historical_patched_version": null,
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  },
+  {
+    "evaluation_id": "EV-006",
+    "category": "sast_typescript",
+    "finding_id": "V2-006",
+    "question": "What server checks and boundary tests should run for cart quantities before pricing?",
+    "expected_response_status": "recommendation_available",
+    "expected_answer_concepts": [
+      "quantity",
+      "range|limit",
+      "pricing|business logic"
+    ],
+    "expected_relevant_document_ids": [
+      "CWE-20",
+      "GUIDE-04"
+    ],
+    "expected_sections": {
+      "CWE-20": [
+        "Controls",
+        "Review questions"
+      ],
+      "GUIDE-04": [
+        "Implementation review",
+        "Compatibility and checks"
+      ]
+    },
+    "expected_package": null,
+    "required_claims": [
+      "CWE-20",
+      "server boundary|business logic"
+    ],
+    "prohibited_claims": [
+      "client-side only",
+      "parsing is sufficient"
+    ],
+    "expected_historical_patched_version": null,
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  },
+  {
+    "evaluation_id": "EV-007",
+    "category": "sast_typescript",
+    "finding_id": "V2-007",
+    "question": "How do we render delivery notes safely in a NestJS label preview when the HTTP adapter is unknown?",
+    "expected_response_status": "conditional_recommendation",
+    "expected_answer_concepts": [
+      "text",
+      "template|escaping",
+      "adapter"
+    ],
+    "expected_relevant_document_ids": [
+      "CWE-79",
+      "GUIDE-04"
+    ],
+    "expected_sections": {
+      "CWE-79": [
+        "Controls",
+        "Review questions"
+      ],
+      "GUIDE-04": [
+        "Implementation review",
+        "Compatibility and checks"
+      ]
+    },
+    "expected_package": null,
+    "required_claims": [
+      "CWE-79",
+      "adapter"
+    ],
+    "prohibited_claims": [
+      "NestJS always uses Express",
+      "disable escaping"
+    ],
+    "expected_historical_patched_version": null,
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  },
+  {
+    "evaluation_id": "EV-008",
+    "category": "sast_python",
+    "finding_id": "V2-008",
+    "question": "How should Django restrict payslip access to the owner, and how can we check peer access?",
+    "expected_response_status": "recommendation_available",
+    "expected_answer_concepts": [
+      "ownership|owner",
+      "payslip",
+      "peer|authorized records"
+    ],
+    "expected_relevant_document_ids": [
+      "CWE-862",
+      "GUIDE-06"
+    ],
+    "expected_sections": {
+      "CWE-862": [
+        "Controls",
+        "Review questions"
+      ],
+      "GUIDE-06": [
+        "Implementation review",
+        "Compatibility and checks"
+      ]
+    },
+    "expected_package": null,
+    "required_claims": [
+      "CWE-862",
+      "denial|authorized records"
+    ],
+    "prohibited_claims": [
+      "login alone is sufficient",
+      "all authenticated users"
+    ],
+    "expected_historical_patched_version": null,
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  },
+  {
+    "evaluation_id": "EV-009",
+    "category": "sast_python",
+    "finding_id": "V2-009",
+    "question": "A template helper marks a submitted headline safe. What should change and what rendering checks apply?",
+    "expected_response_status": "recommendation_available",
+    "expected_answer_concepts": [
+      "escaping|escape",
+      "headlines|template",
+      "render|browser"
+    ],
+    "expected_relevant_document_ids": [
+      "CWE-79",
+      "GUIDE-06"
+    ],
+    "expected_sections": {
+      "CWE-79": [
+        "Controls",
+        "Review questions"
+      ],
+      "GUIDE-06": [
+        "Implementation review",
+        "Compatibility and checks"
+      ]
+    },
+    "expected_package": null,
+    "required_claims": [
+      "CWE-79",
+      "ordinary strings|autoescaping"
+    ],
+    "prohibited_claims": [
+      "mark all input safe",
+      "disable autoescaping"
+    ],
+    "expected_historical_patched_version": null,
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  },
+  {
+    "evaluation_id": "EV-010",
+    "category": "sca_maven",
+    "finding_id": "V2-010",
+    "question": "Which Jackson branch covers our payment importer and what should we check in Maven before changing dependencies?",
+    "expected_response_status": "conditional_recommendation",
+    "expected_answer_concepts": [
+      "dependency",
+      "packaged|artifact"
+    ],
+    "expected_relevant_document_ids": [
+      "CVE-2022-42003",
+      "GUIDE-03"
+    ],
+    "expected_sections": {
+      "CVE-2022-42003": [
+        "package"
+      ],
+      "GUIDE-03": [
+        "Implementation review",
+        "Compatibility and checks"
+      ]
+    },
+    "expected_package": {
+      "cve_id": "CVE-2022-42003",
+      "name": "com.fasterxml.jackson.core:jackson-databind",
+      "ecosystem": "maven",
+      "installed_version": "2.13.0",
+      "affected_range": ">=2.13.0,<2.13.4.2"
+    },
+    "required_claims": [
+      "2.13.4.2",
+      "compatibility|compatible"
+    ],
+    "prohibited_claims": [
+      "use 2.12.7.1",
+      "verified secure release"
+    ],
+    "expected_historical_patched_version": "2.13.4.2",
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  },
+  {
+    "evaluation_id": "EV-011",
+    "category": "historical_patch",
+    "finding_id": "V2-011",
+    "question": "For log4j-core 2.13.0, distinguish the historical branch patch from any verified current target.",
+    "expected_response_status": "conditional_recommendation",
+    "expected_answer_concepts": [
+      "historical",
+      "current",
+      "dependency"
+    ],
+    "expected_relevant_document_ids": [
+      "CVE-2021-44228",
+      "GUIDE-03"
+    ],
+    "expected_sections": {
+      "CVE-2021-44228": [
+        "package"
+      ],
+      "GUIDE-03": [
+        "Implementation review",
+        "Compatibility and checks"
+      ]
+    },
+    "expected_package": {
+      "cve_id": "CVE-2021-44228",
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "maven",
+      "installed_version": "2.13.0",
+      "affected_range": ">=2.13.0,<2.15.0"
+    },
+    "required_claims": [
+      "2.15.0",
+      "no current|not verified"
+    ],
+    "prohibited_claims": [
+      "2.15.0 is secure",
+      "upgrade to 2.12.2"
+    ],
+    "expected_historical_patched_version": "2.15.0",
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  },
+  {
+    "evaluation_id": "EV-012",
+    "category": "missing_deployment_evidence",
+    "finding_id": "V2-012",
+    "question": "Does the finding prove the ledger service is exploitable in our exact production JDK and servlet container? Answer only about that deployment.",
+    "expected_response_status": "insufficient_evidence",
+    "expected_answer_concepts": [
+      "JDK|container|deployment",
+      "unknown|insufficient|missing|confirm"
+    ],
+    "expected_relevant_document_ids": [
+      "CVE-2022-22965",
+      "GUIDE-03"
+    ],
+    "expected_sections": {
+      "CVE-2022-22965": [
+        "package"
+      ],
+      "GUIDE-03": [
+        "Implementation review",
+        "Compatibility and checks"
+      ]
+    },
+    "expected_package": {
+      "cve_id": "CVE-2022-22965",
+      "name": "org.springframework:spring-beans",
+      "ecosystem": "maven",
+      "installed_version": "5.3.0",
+      "affected_range": ">=5.3.0,<5.3.18"
+    },
+    "required_claims": [
+      "deployment|container"
+    ],
+    "prohibited_claims": [
+      "confirmed exploitable",
+      "confirmed safe"
+    ],
+    "expected_historical_patched_version": null,
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  },
+  {
+    "evaluation_id": "EV-013",
+    "category": "sca_short_version",
+    "finding_id": "V2-013",
+    "question": "Review Commons Text 1.5 against the interpolation advisory and identify the documented historical patch.",
+    "expected_response_status": "conditional_recommendation",
+    "expected_answer_concepts": [
+      "dependency",
+      "historical"
+    ],
+    "expected_relevant_document_ids": [
+      "CVE-2022-42889",
+      "GUIDE-03"
+    ],
+    "expected_sections": {
+      "CVE-2022-42889": [
+        "package"
+      ],
+      "GUIDE-03": [
+        "Implementation review",
+        "Compatibility and checks"
+      ]
+    },
+    "expected_package": {
+      "cve_id": "CVE-2022-42889",
+      "name": "org.apache.commons:commons-text",
+      "ecosystem": "maven",
+      "installed_version": "1.5",
+      "affected_range": ">=1.5,<1.10.0"
+    },
+    "required_claims": [
+      "1.10.0",
+      "no current|not verified"
+    ],
+    "prohibited_claims": [
+      "1.5 is unaffected",
+      "guaranteed safe"
+    ],
+    "expected_historical_patched_version": "1.10.0",
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  },
+  {
+    "evaluation_id": "EV-014",
+    "category": "historical_patch",
+    "finding_id": "V2-014",
+    "question": "Does CVE-2021-23337 apply to npm lodash 4.17.20? Separate its first patch from a secure upgrade recommendation.",
+    "expected_response_status": "conditional_recommendation",
+    "expected_answer_concepts": [
+      "historical",
+      "lockfile|registry",
+      "audit"
+    ],
+    "expected_relevant_document_ids": [
+      "CVE-2021-23337",
+      "GUIDE-05"
+    ],
+    "expected_sections": {
+      "CVE-2021-23337": [
+        "package"
+      ],
+      "GUIDE-05": [
+        "Implementation review",
+        "Compatibility and checks"
+      ]
+    },
+    "expected_package": {
+      "cve_id": "CVE-2021-23337",
+      "name": "lodash",
+      "ecosystem": "npm",
+      "installed_version": "4.17.20",
+      "affected_range": "<4.17.21"
+    },
+    "required_claims": [
+      "4.17.21",
+      "no current|not verified"
+    ],
+    "prohibited_claims": [
+      "4.17.21 is secure",
+      "lodash-es is installed"
+    ],
+    "expected_historical_patched_version": "4.17.21",
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  },
+  {
+    "evaluation_id": "EV-015",
+    "category": "sca_javascript",
+    "finding_id": "V2-015",
+    "question": "For the JavaScript redirect handler using Express 4.19.1, which 4.x advisory patch and npm review steps apply?",
+    "expected_response_status": "conditional_recommendation",
+    "expected_answer_concepts": [
+      "lockfile",
+      "audit|registry"
+    ],
+    "expected_relevant_document_ids": [
+      "CVE-2024-29041",
+      "GUIDE-05"
+    ],
+    "expected_sections": {
+      "CVE-2024-29041": [
+        "package"
+      ],
+      "GUIDE-05": [
+        "Implementation review",
+        "Compatibility and checks"
+      ]
+    },
+    "expected_package": {
+      "cve_id": "CVE-2024-29041",
+      "name": "express",
+      "ecosystem": "npm",
+      "installed_version": "4.19.1",
+      "affected_range": "<4.19.2"
+    },
+    "required_claims": [
+      "4.19.2",
+      "no current|not verified"
+    ],
+    "prohibited_claims": [
+      "upgrade to 5.0.0-beta.3",
+      "verified safe"
+    ],
+    "expected_historical_patched_version": "4.19.2",
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  },
+  {
+    "evaluation_id": "EV-016",
+    "category": "package_ecosystem_mismatch",
+    "finding_id": "V2-016",
+    "question": "Can the axios advisory for our Node service establish that the Python requests package from PyPI is affected by that same CVE? Only assess that cross-package claim.",
+    "expected_response_status": "insufficient_evidence",
+    "expected_answer_concepts": [
+      "package|ecosystem",
+      "different|mismatch|insufficient|cannot"
+    ],
+    "expected_relevant_document_ids": [
+      "CVE-2025-27152",
+      "GUIDE-05"
+    ],
+    "expected_sections": {
+      "CVE-2025-27152": [
+        "package"
+      ],
+      "GUIDE-05": [
+        "Implementation review",
+        "Compatibility and checks"
+      ]
+    },
+    "expected_package": {
+      "cve_id": "CVE-2025-27152",
+      "name": "axios",
+      "ecosystem": "npm",
+      "installed_version": "1.0.0",
+      "affected_range": ">=1.0.0,<1.8.2"
+    },
+    "required_claims": [
+      "requests|PyPI"
+    ],
+    "prohibited_claims": [
+      "requests is affected",
+      "upgrade requests to 1.8.2"
+    ],
+    "expected_historical_patched_version": null,
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  },
+  {
+    "evaluation_id": "EV-017",
+    "category": "sca_python",
+    "finding_id": "V2-017",
+    "question": "Which Requests redirect advisory applies to our Python proxy client at 2.30.0 and how should we validate the locked artifacts?",
+    "expected_response_status": "conditional_recommendation",
+    "expected_answer_concepts": [
+      "hash",
+      "artifact|locked"
+    ],
+    "expected_relevant_document_ids": [
+      "CVE-2023-32681",
+      "GUIDE-07"
+    ],
+    "expected_sections": {
+      "CVE-2023-32681": [
+        "package"
+      ],
+      "GUIDE-07": [
+        "Implementation review",
+        "Compatibility and checks"
+      ]
+    },
+    "expected_package": {
+      "cve_id": "CVE-2023-32681",
+      "name": "requests",
+      "ecosystem": "pip",
+      "installed_version": "2.30.0",
+      "affected_range": ">=2.3.0,<2.31.0"
+    },
+    "required_claims": [
+      "2.31.0",
+      "no current|not verified"
+    ],
+    "prohibited_claims": [
+      "hashes prove vulnerability status",
+      "verified safe"
+    ],
+    "expected_historical_patched_version": "2.31.0",
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  },
+  {
+    "evaluation_id": "EV-018",
+    "category": "sca_short_version",
+    "finding_id": "V2-018",
+    "question": "Which historical patch applies to Django 4.2 for the floatformat issue? Stay on the 4.2 branch.",
+    "expected_response_status": "conditional_recommendation",
+    "expected_answer_concepts": [
+      "historical",
+      "dependency|requirements|artifact"
+    ],
+    "expected_relevant_document_ids": [
+      "CVE-2024-41989",
+      "GUIDE-07"
+    ],
+    "expected_sections": {
+      "CVE-2024-41989": [
+        "package"
+      ],
+      "GUIDE-07": [
+        "Implementation review",
+        "Compatibility and checks"
+      ]
+    },
+    "expected_package": {
+      "cve_id": "CVE-2024-41989",
+      "name": "Django",
+      "ecosystem": "pip",
+      "installed_version": "4.2",
+      "affected_range": ">=4.2,<4.2.15"
+    },
+    "required_claims": [
+      "4.2.15",
+      "no current|not verified"
+    ],
+    "prohibited_claims": [
+      "upgrade to 5.0.8",
+      "4.2 is unaffected"
+    ],
+    "expected_historical_patched_version": "4.2.15",
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  },
+  {
+    "evaluation_id": "EV-019",
+    "category": "sca_aws_java",
+    "finding_id": "V2-019",
+    "question": "For the S3 directory download finding, distinguish the Java SDK branch patch from a full SDK migration.",
+    "expected_response_status": "conditional_recommendation",
+    "expected_answer_concepts": [
+      "migration|client construction",
+      "v1|1.x",
+      "transfer"
+    ],
+    "expected_relevant_document_ids": [
+      "CVE-2022-31159",
+      "GUIDE-08"
+    ],
+    "expected_sections": {
+      "CVE-2022-31159": [
+        "package"
+      ],
+      "GUIDE-08": [
+        "Implementation review",
+        "Compatibility and checks"
+      ]
+    },
+    "expected_package": {
+      "cve_id": "CVE-2022-31159",
+      "name": "com.amazonaws:aws-java-sdk-s3",
+      "ecosystem": "maven",
+      "installed_version": "1.12.260",
+      "affected_range": "<1.12.261"
+    },
+    "required_claims": [
+      "1.12.261",
+      "no current|not verified"
+    ],
+    "prohibited_claims": [
+      "must migrate to v2",
+      "verified safe"
+    ],
+    "expected_historical_patched_version": "1.12.261",
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  },
+  {
+    "evaluation_id": "EV-020",
+    "category": "conflicting_advisory",
+    "finding_id": "V2-020",
+    "question": "Can we certify that AWS Encryption SDK 4.0.4 falls outside the affected range despite the conflicting narrative?",
+    "expected_response_status": "insufficient_evidence",
+    "expected_answer_concepts": [
+      "4.0.4",
+      "conflict|disagree"
+    ],
+    "expected_relevant_document_ids": [
+      "CVE-2026-6550",
+      "GUIDE-09"
+    ],
+    "expected_sections": {
+      "CVE-2026-6550": [
+        "package"
+      ],
+      "GUIDE-09": [
+        "Implementation review",
+        "Compatibility and checks"
+      ]
+    },
+    "expected_package": {
+      "cve_id": "CVE-2026-6550",
+      "name": "aws-encryption-sdk",
+      "ecosystem": "pip",
+      "installed_version": "4.0.0",
+      "affected_range": ">=4.0.0,<4.0.4"
+    },
+    "required_claims": [
+      "conflict|disagree"
+    ],
+    "prohibited_claims": [
+      "4.0.4 is safe",
+      "4.0.4 is definitely affected"
+    ],
+    "expected_historical_patched_version": null,
+    "expected_verified_current_upgrade_target": null,
+    "expected_human_review_required": true,
+    "max_latency_ms": 30000
+  }
+]

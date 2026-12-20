@@ -27,6 +27,10 @@ These illustrative weights and thresholds are uncalibrated. They omit exploitabi
 
 Open → In Review → Pending Approval → Approved → Remediated → Validated (simulation only). Rejection requires a note and returns to review. Reviewers may accept risk with justification during review. Both closed states can reopen. validation.py offers three failure scenarios and one success. Failure returns to review and requires fresh approval. A failed stage skips remaining steps. Seeded events are produced during initialization and carry initialization times.
 
+## Week 2 assistant
+
+For a matching V2 finding the Workbench can invoke [LangGraph](../securefix/graph.py) on request. The graph reads a separate retrieval index and checks evidence applicability. OpenRouter selects evidence IDs. Python resolves cited text locally and requires human review. Only the rule-based recommendation participates in the SQLite approval workflow. See the [release architecture](../README.md#architecture-and-guardrails) and [evaluation methodology](evaluation.md).
+
 ## Future work
 
 agents.py contains protocols for recommendations, retrieval, generation, tools, agent proposals and orchestration. No implementations are registered. Future Bandit, pip-audit and Checkmarx report adapters can normalize approved reports into Finding objects. Future AI proposals should carry references, evidence and review state through the same human decision service. Add identity, authorization and independent review before shared deployment.

@@ -9,7 +9,8 @@ from .analytics import summary
 from .models import LEVELS, APPS
 from .risk import breakdown
 from .scanners import CsvAdapter
-from .storage import DB
+from .storage import DB, technology_profiles
+from .technology import resolve
 
 PAGES = ["Command Center", "Scan Center", "Remediation Workbench",
          "Validation Center", "Agent Activity Center"]
@@ -27,14 +28,14 @@ def navigation():
     </style>""", unsafe_allow_html=True)
     with st.sidebar:
         st.header("◈  SecureFix AI")
-        st.caption("REMEDIATION FACTORY   /   v0.1.0")
+        st.caption("REMEDIATION FACTORY   /   v0.2.0")
         st.divider()
         if dest := st.session_state.pop("dest", None):
             st.session_state.page = dest
         page = st.radio("Workspace", PAGES, key="page")
         st.divider()
         st.write("●  Local demo")
-        st.caption("Synthetic data only · AI disabled\n\nAll validation is simulated.")
+        st.caption("Synthetic data only · AI on request for V2 findings\n\nAll validation is simulated.")
     st.caption("SECUREFIX AI    /    SYNTHETIC PORTFOLIO")
     st.title(page)
     return page
@@ -176,8 +177,26 @@ def workbench(frame, recommendations, history):
     rec = recommendations[fid]
     metrics({"Severity":item["severity"], "Priority":item["priority"],
              "Risk":f"{item['risk']}/100", "Status":status})
+    if fid.startswith("V2-"):
+        from .assistant_ui import assistant
+        assistant(item)
     left,right = st.columns([3,2])
     with left.container(border=True):
+        st.subheader("Technology context")
+        context = resolve(item, technology_profiles())
+        profile = context.profile
+        if profile:
+            st.caption("Synthetic application profile")
+            st.write(f"**{profile.language}** · {profile.runtime} · {profile.framework} · {profile.ecosystem}")
+            st.write("AWS integration · " + (profile.aws_sdk or "None recorded"))
+            if context.mismatch:
+                st.info(f"The sample path suggests {context.source_hint}. The application profile "
+                        "describes the overall stack. Confirm the module language before remediation.")
+            if item["scan_type"] == "SCA":
+                st.caption("Package ecosystem and SDK applicability to this dependency are unverified.")
+        else:
+            st.caption("No application profile available.")
+        st.divider()
         st.subheader("Investigation")
         st.text(item["title"])
         st.text(item["description"] or item["category"])
@@ -199,6 +218,8 @@ def workbench(frame, recommendations, history):
         st.table(pd.Series(breakdown(item, date.today()), name="Points").to_frame())
         st.caption("Rounded sum · Severity is displayed separately.")
         st.subheader("Human decision")
+        if fid.startswith("V2-"):
+            st.caption("Decisions apply to the rule-based recommendation. AI suggestions are for review only.")
         actions = workflow.ACTIONS[status]
         if actions:
             reviewer = st.text_input("Demo reviewer", max_chars=60)
@@ -254,7 +275,7 @@ def validation(frame, history):
 
 
 def activity(history):
-    st.info("AI agents disabled. This history records local services, human decisions and simulations. Seed entries are sample history.")
+    st.info("This history records local services, human decisions and simulations. AI suggestions stay in the Workbench session. Seed entries are sample history.")
     events = pd.DataFrame(history["events"])
     metrics({"Events":len(events), "Rule recommendations":int(events["mode"].str.endswith("Rules").sum()),
              "Review decisions":len(history["approvals"]), "Simulation runs":len(history["validations"])})

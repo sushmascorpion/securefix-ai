@@ -45,6 +45,11 @@ service-account*.json
 .idea/
 
 # Logs and runtime artifacts
+/data/raw_documents/
+/data/staging/
+/data/chunks/
+/data/retrieval/
+/data/evaluations/reports/
 *.log
 logs/
 .coverage
